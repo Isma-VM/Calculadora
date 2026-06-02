@@ -1,0 +1,367 @@
+/* ============================================================
+   styles.css  —  Calculadora con Historial
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Variables globales ── */
+:root {
+  --bg:        #0d0f14;
+  --surface:   #14171f;
+  --card:      #1a1e2a;
+  --border:    #272c3a;
+  --accent:    #00e5b0;
+  --accent2:   #0099ff;
+  --danger:    #ff4560;
+  --text:      #e4eaf5;
+  --muted:     #5a6380;
+  --btn-bg:    #1f2435;
+  --btn-hover: #272d40;
+  --op-bg:     #1c2640;
+  --op-hover:  #253055;
+  --eq-bg:     linear-gradient(135deg, #00e5b0, #0099ff);
+  --radius:    14px;
+  --mono:      'Share Tech Mono', monospace;
+  --sans:      'Rajdhani', sans-serif;
+}
+
+/* ── Body ── */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px 60px;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+/* ── Scanline overlay ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 229, 176, .018) 3px,
+    rgba(0, 229, 176, .018) 4px
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ─────────────────────────────────────────────
+   CALCULADORA — WRAPPER
+───────────────────────────────────────────── */
+.calc-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 340px;
+}
+
+.label-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .18em;
+  color: var(--accent);
+  text-transform: uppercase;
+  opacity: .7;
+}
+
+/* ─────────────────────────────────────────────
+   DISPLAY
+───────────────────────────────────────────── */
+.display {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.display::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% -20%, rgba(0, 229, 176, .06), transparent 70%);
+  pointer-events: none;
+}
+
+.display__expr {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 20px;
+  letter-spacing: .04em;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.display__result {
+  font-family: var(--mono);
+  font-size: 42px;
+  font-weight: 400;
+  text-align: right;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  color: var(--text);
+  transition: color .15s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.display__result.error {
+  color: var(--danger);
+  font-size: 22px;
+}
+
+/* ─────────────────────────────────────────────
+   TECLADO (KEYPAD)
+───────────────────────────────────────────── */
+.keypad {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  height: 62px;
+  transition: background .12s, transform .08s, box-shadow .12s;
+  outline: none;
+  letter-spacing: .02em;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Flash al hacer clic */
+button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  transition: opacity .15s;
+}
+
+button:active::after { opacity: .06; }
+button:active        { transform: scale(.95); }
+
+/* Botones de números */
+.btn-num {
+  background: var(--btn-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-num:hover {
+  background: var(--btn-hover);
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+/* Botones de operadores */
+.btn-op {
+  background: var(--op-bg);
+  color: var(--accent2);
+  border: 1px solid rgba(0, 153, 255, .2);
+  font-size: 22px;
+}
+.btn-op:hover { background: var(--op-hover); }
+
+/* Botones utilitarios (AC, +/-, %) */
+.btn-util {
+  background: rgba(255, 69, 96, .12);
+  color: var(--danger);
+  border: 1px solid rgba(255, 69, 96, .2);
+  font-size: 15px;
+  letter-spacing: .05em;
+}
+.btn-util:hover { background: rgba(255, 69, 96, .22); }
+
+/* Botón igual */
+.btn-eq {
+  background: var(--eq-bg);
+  color: #0d0f14;
+  font-size: 26px;
+  font-weight: 700;
+  border: none;
+  grid-row: span 2;
+}
+.btn-eq:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 24px rgba(0, 229, 176, .3);
+}
+
+/* El cero ocupa 2 columnas */
+.span2 { grid-column: span 2; }
+
+/* Botones misceláneos (punto, signo) */
+.btn-misc {
+  background: var(--btn-bg);
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+.btn-misc:hover { background: var(--btn-hover); }
+
+/* ─────────────────────────────────────────────
+   PANEL DE HISTORIAL
+───────────────────────────────────────────── */
+.history-panel {
+  width: 300px;
+  min-width: 260px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 600px;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.history-title {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .15em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+/* Botón limpiar historial */
+.btn-clear-hist {
+  background: transparent;
+  border: 1px solid rgba(255, 69, 96, .35);
+  color: var(--danger);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  padding: 5px 12px;
+  border-radius: 6px;
+  height: auto;
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn-clear-hist:hover  { background: rgba(255, 69, 96, .14); }
+.btn-clear-hist:active { transform: scale(.97); }
+
+/* Lista desplazable */
+.history-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.history-list::-webkit-scrollbar       { width: 4px; }
+.history-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* Mensaje vacío */
+.history-empty {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  padding: 32px 0;
+  letter-spacing: .06em;
+}
+
+/* Ítem de historial */
+.hist-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.hist-item:hover {
+  border-color: rgba(0, 229, 176, .3);
+  background: rgba(0, 229, 176, .04);
+}
+
+.hist-expr {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.hist-result {
+  font-family: var(--mono);
+  font-size: 20px;
+  color: var(--text);
+}
+
+.hist-time {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  opacity: .6;
+  margin-top: 4px;
+}
+
+/* ─────────────────────────────────────────────
+   EFECTO RIPPLE
+───────────────────────────────────────────── */
+@keyframes ripple {
+  from { transform: scale(0); opacity: .4; }
+  to   { transform: scale(3); opacity: 0;  }
+}
+
+.ripple-el {
+  position: absolute;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, .25);
+  transform: scale(0);
+  animation: ripple .45s ease-out forwards;
+  pointer-events: none;
+}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE — móvil
+───────────────────────────────────────────── */
+@media (max-width: 700px) {
+  body {
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 12px 48px;
+  }
+
+  .history-panel {
+    width: 340px;
+    max-height: 280px;
+  }
+}

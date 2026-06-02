@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculadora</title>
+
+  <!-- Tipografías -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       CALCULADORA
+  ════════════════════════════════════════ -->
+  <div class="calc-wrapper">
+
+    <span class="label-tag">// calc.v1.0</span>
+
+    <!-- Pantalla -->
+    <div class="display">
+      <div class="display__expr"   id="expr">&nbsp;</div>
+      <div class="display__result" id="result">0</div>
+    </div>
+
+    <!-- Teclado -->
+    <div class="keypad">
+
+      <!-- Fila 1: utilidades + división -->
+      <button class="btn-util" onclick="clearAll()">AC</button>
+      <button class="btn-util" onclick="toggleSign()">+/−</button>
+      <button class="btn-util" onclick="percent()">%</button>
+      <button class="btn-op"   onclick="setOp('/')">÷</button>
+
+      <!-- Fila 2: 7 8 9 × -->
+      <button class="btn-num" onclick="appendNum('7')">7</button>
+      <button class="btn-num" onclick="appendNum('8')">8</button>
+      <button class="btn-num" onclick="appendNum('9')">9</button>
+      <button class="btn-op"  onclick="setOp('*')">×</button>
+
+      <!-- Fila 3: 4 5 6 − -->
+      <button class="btn-num" onclick="appendNum('4')">4</button>
+      <button class="btn-num" onclick="appendNum('5')">5</button>
+      <button class="btn-num" onclick="appendNum('6')">6</button>
+      <button class="btn-op"  onclick="setOp('-')">−</button>
+
+      <!-- Fila 4: 1 2 3 + -->
+      <button class="btn-num" onclick="appendNum('1')">1</button>
+      <button class="btn-num" onclick="appendNum('2')">2</button>
+      <button class="btn-num" onclick="appendNum('3')">3</button>
+      <button class="btn-op"  onclick="setOp('+')">+</button>
+
+      <!-- Fila 5: 0 . = -->
+      <button class="btn-num span2" onclick="appendNum('0')">0</button>
+      <button class="btn-misc"      onclick="appendDot()">.</button>
+      <button class="btn-eq"        onclick="calculate()">=</button>
+
+    </div>
+  </div><!-- /.calc-wrapper -->
+
+
+  <!-- ═══════════════════════════════════════
+       PANEL DE HISTORIAL
+  ════════════════════════════════════════ -->
+  <div class="history-panel">
+
+    <div class="history-header">
+      <span class="history-title">// historial</span>
+      <button class="btn-clear-hist" onclick="clearHistory()">LIMPIAR</button>
+    </div>
+
+    <div class="history-list" id="histList">
+      <div class="history-empty" id="emptyMsg">Sin operaciones aún.</div>
+    </div>
+
+  </div><!-- /.history-panel -->
+
+
+  <!-- Lógica -->
+  <script src="app.js"></script>
+
+</body>
+</html>
